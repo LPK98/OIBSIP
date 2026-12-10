@@ -1,0 +1,714 @@
+/* ==========================================================================
+   Login Authentication System – shared styles
+   Layout follows the reference: charcoal stage, white rounded panel with a
+   blue curved section on the left, form on the right, and a phone preview
+   overlapping the bottom-left corner on wide screens.
+   ========================================================================== */
+
+:root {
+  --blue: #0875d1;
+  --blue-hover: #0667ba;
+  --green: #55c96b;
+  --white: #ffffff;
+  --charcoal: #292929;
+
+  --text: #292929;
+  --muted: #7b838c;
+  --line: #d4d9df;
+  --error: #c93a3a;
+  --error-bg: #fdeeee;
+  --success-text: #1f7a35;
+  --success-bg: #eaf8ed;
+  --info-bg: #e9f3fc;
+
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-panel: 36px;
+  --field-gap: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 64px 32px 48px;
+  background: var(--charcoal);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(8, 117, 209, 0.35);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Stage: the composition on the charcoal background
+   -------------------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+  width: min(1180px, 100%);
+  padding: 0 0 52px 11%;
+}
+
+.stage--dashboard {
+  width: min(1060px, 100%);
+  padding: 0;
+}
+
+/* green dashed line at the top-left of the reference */
+.trail {
+  position: absolute;
+  top: -50px;
+  left: 4%;
+  width: 250px;
+  height: 120px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Panel: white rounded rectangle with the blue curve
+   -------------------------------------------------------------------------- */
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius-panel);
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.38),
+    0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+/* the blue curved section: a flat ellipse anchored past the top-left corner */
+.panel::before {
+  content: "";
+  position: absolute;
+  left: -35%;
+  top: -55%;
+  width: 89%;
+  height: 140%;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.art {
+  position: relative;
+}
+
+.art img {
+  position: absolute;
+  left: 17%;
+  top: 13%;
+  width: 81%;
+  height: auto;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Form column
+   -------------------------------------------------------------------------- */
+
+.auth {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 64px 56px 16px;
+}
+
+.auth-inner {
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+/* brand: a lock mark and a two-tone wordmark, as in the reference */
+.brand {
+  margin: 0 0 30px;
+  text-align: center;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.brand-word {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.brand-word span {
+  color: var(--blue);
+}
+
+.brand-sub {
+  margin: 6px 0 0 50px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* status message above the button (errors, notices, success) */
+.form-status {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.form-status.is-visible {
+  display: flex;
+}
+
+.form-status svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.form-status[data-tone="error"] {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.form-status[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.form-status[data-tone="info"] {
+  background: var(--info-bg);
+  color: #0a5a9e;
+}
+
+/* --------------------------------------------------------------------------
+   Underlined fields with an icon and a floating label
+   -------------------------------------------------------------------------- */
+
+.field {
+  position: relative;
+  padding-top: 16px;
+  margin-bottom: var(--field-gap);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 8px 4px 6px 32px;
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1.2 var(--font);
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.field input:hover {
+  border-bottom-color: #aeb6bf;
+}
+
+.field input:focus {
+  border-bottom: 2px solid var(--blue);
+}
+
+.field input:focus-visible {
+  outline: none;
+}
+
+.field label {
+  position: absolute;
+  left: 32px;
+  top: 27px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  transform: translateY(-22px) scale(0.85);
+}
+
+.field input:focus + label {
+  color: var(--blue);
+}
+
+.field-icon {
+  position: absolute;
+  left: 2px;
+  top: 25px;
+  width: 19px;
+  height: 19px;
+  color: #5c646d;
+  pointer-events: none;
+  transition: color 0.18s ease;
+}
+
+.field:focus-within .field-icon {
+  color: var(--blue);
+}
+
+.field-error {
+  min-height: 18px;
+  margin: 4px 0 0 32px;
+  color: var(--error);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.field.is-invalid input {
+  border-bottom: 2px solid var(--error);
+}
+
+.field.is-invalid label,
+.field.is-invalid .field-icon {
+  color: var(--error);
+}
+
+/* remember me + forgot password */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-size: 12.5px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.link {
+  color: var(--blue);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--blue-hover);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Button: blue pill with the green arrow badge on its left end
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: block;
+  width: 78%;
+  height: 46px;
+  margin: 0 auto;
+  padding: 0 18px 0 64px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--white);
+  font: 600 14px/1 var(--font);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(8, 117, 209, 0.28);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.btn-text {
+  display: block;
+  white-space: nowrap;
+}
+
+.btn-badge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+.btn-badge svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blue-hover);
+  box-shadow: 0 10px 22px rgba(8, 117, 209, 0.34);
+}
+
+.btn:hover .btn-badge svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.btn[disabled] .btn-badge svg {
+  animation: nudge 0.9s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.form-footer {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Phone preview overlapping the bottom-left corner
+   The screen is an iframe of the same page at 390px wide, so it shows the
+   real mobile layout, scaled down by js/preview.js.
+   -------------------------------------------------------------------------- */
+
+.phone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 21%;
+  aspect-ratio: 390 / 845;
+  overflow: hidden;
+  background: var(--white);
+  border: 6px solid #1c1c1c;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 1.5px #4d4d4d,
+    0 26px 50px rgba(0, 0, 0, 0.45);
+}
+
+.phone iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 845px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* the page as it renders inside the phone preview */
+html.preview body {
+  padding: 0;
+  overflow: hidden;
+}
+
+html.preview .panel {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html.preview * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard
+   -------------------------------------------------------------------------- */
+
+html.auth-pending body {
+  visibility: hidden;
+}
+
+.dash .brand {
+  margin-bottom: 26px;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.welcome p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dash h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.details {
+  margin: 0 0 20px;
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1.5px solid #eceff2;
+  font-size: 13px;
+}
+
+.details dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.dash .btn {
+  margin-top: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+/* below this width the phone preview has no room to overlap */
+@media (max-width: 1040px) {
+  .stage {
+    padding: 0;
+  }
+
+  .phone,
+  .trail {
+    display: none;
+  }
+
+  .art img {
+    left: 12%;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .panel {
+    grid-template-columns: 50% 50%;
+  }
+
+  .panel::before {
+    width: 80%;
+  }
+
+  .art img {
+    left: 4%;
+    width: 98%;
+  }
+
+  .auth {
+    padding: 48px 36px 48px 8px;
+  }
+}
+
+/* mobile layout: blue illustrated section on top, form below,
+   inside a rounded container as in the reference phone */
+@media (max-width: 760px) {
+  body {
+    place-items: stretch;
+    padding: 10px;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    min-height: calc(100vh - 20px);
+    min-height: calc(100dvh - 20px);
+    border-radius: 30px;
+    align-content: start;
+  }
+
+  .panel::before {
+    left: -10%;
+    top: -190px;
+    width: 170%;
+    height: 470px;
+  }
+
+  .art {
+    height: 290px;
+  }
+
+  .art img {
+    left: 50%;
+    top: 26px;
+    width: min(94%, 380px);
+    transform: translateX(-50%);
+  }
+
+  .auth {
+    padding: 4px 28px 36px;
+  }
+
+  .brand {
+    margin-bottom: 26px;
+  }
+
+  .brand-word {
+    font-size: 34px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-sub {
+    margin-left: 46px;
+    font-size: 15px;
+  }
+
+  .form-options {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

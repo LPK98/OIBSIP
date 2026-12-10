@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow – a premium light-theme to-do and productivity dashboard built with HTML, CSS and vanilla JavaScript.">
+  <meta name="theme-color" content="#F5F6FC">
+  <title>Dashboard | TaskFlow</title>
+
+  <!-- Font: Plus Jakarta Sans for the whole interface (tabular figures for counts and dates).
+       If it cannot load (offline), the system font stack in style.css is used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23625CF6'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=2.0.3">
+</head>
+<body>
+
+  <!-- ===================================================================
+       ICON SPRITE (Lucide icons, ISC licence) – referenced with <use href="#i-name">
+       Inline so the app has no icon CDN dependency and never shows missing icons.
+       =================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+    <symbol id="i-upcoming" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></symbol>
+    <symbol id="i-task-done" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-reopen" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-filter-x" viewBox="0 0 24 24"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app" data-app>
+
+    <!-- ===================================================================
+         SIDEBAR
+         ≥ 1024px: full sidebar that can be collapsed to an icon rail.
+         768–1023px: always shown as the icon rail. < 768px: hidden (drawer).
+         =================================================================== -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar__top">
+        <div class="sidebar__brand-row">
+          <a href="#dashboard" class="brand" aria-label="TaskFlow – go to dashboard">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand__name">TaskFlow</span>
+          </a>
+          <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm sidebar__toggle" data-action="toggle-sidebar" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+            <svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#dashboard" class="nav__link" data-nav="dashboard" title="Dashboard">
+            <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="nav__text">Dashboard</span></span>
+          </a>
+          <a href="#tasks" class="nav__link" data-nav="tasks" title="My Tasks">
+            <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="nav__text">My Tasks</span></span>
+            <span class="count-badge" data-count="active" aria-label="active tasks">0</span>
+          </a>
+          <a href="#today" class="nav__link" data-nav="today" title="Today">
+            <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg><span class="nav__text">Today</span></span>
+            <span class="count-badge" data-count="today" aria-label="active tasks due today">0</span>
+          </a>
+          <a href="#upcoming" class="nav__link" data-nav="upcoming" title="Upcoming">
+            <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-upcoming"/></svg><span class="nav__text">Upcoming</span></span>
+            <span class="count-badge" data-count="upcoming" aria-label="upcoming tasks">0</span>
+          </a>
+          <a href="#completed" class="nav__link" data-nav="completed" title="Completed">
+            <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-task-done"/></svg><span class="nav__text">Completed</span></span>
+            <span class="count-badge" data-count="completed" aria-label="completed tasks">0</span>
+          </a>
+
+          <p class="nav__heading"><span class="nav__text">Categories</span></p>
+          <div class="category-nav" data-category-nav>
+            <!-- Rendered by script.js (category name + active task count) -->
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar__bottom">
+        <a href="#settings" class="nav__link" data-nav="settings" title="Settings">
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="nav__text">Settings</span></span>
+        </a>
+        <a href="#settings" class="user-card" aria-label="Open profile settings" title="Profile settings">
+          <span class="avatar" data-user-initials>AM</span>
+          <span class="user-card__text">
+            <span class="user-card__name" data-user-name>Alex Morgan</span>
+            <span class="user-card__email" data-user-email>alex@example.com</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         MAIN COLUMN
+         =================================================================== -->
+    <div class="main-col">
+
+      <!-- Top navigation bar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-btn icon-btn--ghost only-mobile" data-action="open-drawer" aria-label="Open navigation menu" aria-controls="drawer">
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <a href="#dashboard" class="brand brand--compact only-mobile" aria-label="TaskFlow – go to dashboard">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand__name">TaskFlow</span>
+          </a>
+          <nav class="crumb" aria-label="Breadcrumb">
+            <a href="#dashboard" class="crumb__root">Workspace</a>
+            <span class="crumb__sep" aria-hidden="true">/</span>
+            <h1 class="crumb__title" data-page-title aria-current="page">Dashboard</h1>
+          </nav>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="search search--topbar">
+            <svg class="icon search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" class="input search__input" data-search-input placeholder="Search tasks" aria-label="Search tasks by title or description" autocomplete="off">
+            <kbd class="search__hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="popover-anchor notif">
+            <button type="button" class="icon-btn" data-action="toggle-notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel">
+              <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+              <span class="notif__dot" data-notif-dot hidden></span>
+            </button>
+            <div class="popover notif__panel" id="notif-panel" role="region" aria-label="Task reminders" hidden>
+              <!-- Rendered by script.js -->
+            </div>
+          </div>
+
+          <div class="popover-anchor profile-menu hide-xs">
+            <button type="button" class="profile-menu__trigger" data-action="toggle-profile-menu" aria-label="Open profile menu" aria-expanded="false" aria-controls="profile-panel">
+              <span class="avatar" data-user-initials>AM</span>
+              <svg class="icon icon--sm profile-menu__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="popover profile-menu__panel" id="profile-panel" role="region" aria-label="Profile menu" hidden>
+              <div class="profile-menu__head">
+                <span class="avatar avatar--lg" data-user-initials>AM</span>
+                <div class="profile-menu__who">
+                  <p class="profile-menu__name" data-user-name>Alex Morgan</p>
+                  <p class="profile-menu__email" data-user-email>alex@example.com</p>
+                </div>
+              </div>
+              <div class="profile-menu__body">
+                <a href="#settings" class="menu-item" data-action="close-profile-menu">
+                  <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Profile and settings
+                </a>
+                <label class="menu-item menu-item--switch">
+                  <span class="menu-item__label"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>In-app reminders</span>
+                  <input type="checkbox" class="switch switch--sm" role="switch" data-setting="reminders">
+                </label>
+              </div>
+              <div class="profile-menu__foot">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-keyboard"/></svg>
+                <span>Press <kbd>N</kbd> for a new task and <kbd>/</kbd> to search</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--primary topbar__new" data-action="new-task">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span class="hide-sm">New Task</span><span class="show-sm">New</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+
+        <!-- =============================================================
+             VIEW: DASHBOARD
+             ============================================================= -->
+        <section class="view" data-view="dashboard" aria-labelledby="dash-heading">
+
+          <!-- Hero: greeting, today's date and overall completion -->
+          <section class="hero" aria-labelledby="dash-heading">
+            <div class="hero__text">
+              <time class="hero__date" data-today-label>—</time>
+              <h2 class="hero__title" id="dash-heading" data-greeting>Good morning, Alex</h2>
+              <p class="hero__sub" data-greeting-sub>Let's make today productive.</p>
+              <div class="hero__actions">
+                <button type="button" class="btn btn--on-primary" data-action="new-task">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New Task
+                </button>
+                <a href="#today" class="btn btn--on-primary-ghost">See today's tasks</a>
+              </div>
+            </div>
+            <div class="hero__progress" aria-labelledby="progress-heading">
+              <div class="hero__progress-head">
+                <h3 class="hero__progress-title" id="progress-heading">Completion</h3>
+                <span class="hero__badge" data-progress-badge>0 / 0</span>
+              </div>
+              <p class="hero__pct" data-progress-pct>0%</p>
+              <div class="progress progress--on-primary" role="progressbar" aria-labelledby="progress-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
+                <div class="progress__fill" data-progress-fill></div>
+              </div>
+              <p class="hero__summary" data-progress-summary>No tasks yet.</p>
+            </div>
+          </section>
+
+          <!-- Statistics -->
+          <div class="stats" aria-label="Task statistics">
+            <article class="card stat">
+              <span class="stat__icon tone-primary" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+              <div class="stat__text">
+                <h3 class="stat__label">Total tasks</h3>
+                <p class="stat__value" data-stat="total">0</p>
+                <span class="stat__meta" data-stat-meta="total"></span>
+              </div>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon tone-success" aria-hidden="true"><svg class="icon"><use href="#i-check-circle"/></svg></span>
+              <div class="stat__text">
+                <h3 class="stat__label">Completed</h3>
+                <p class="stat__value" data-stat="completed">0</p>
+                <span class="stat__meta" data-stat-meta="completed"></span>
+              </div>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon tone-warning" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <div class="stat__text">
+                <h3 class="stat__label">Pending</h3>
+                <p class="stat__value" data-stat="pending">0</p>
+                <span class="stat__meta" data-stat-meta="pending"></span>
+              </div>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon tone-danger" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+              <div class="stat__text">
+                <h3 class="stat__label">Overdue</h3>
+                <p class="stat__value" data-stat="overdue">0</p>
+                <span class="stat__meta" data-stat-meta="overdue"></span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Projects (one card per category, with its own progress) -->
+          <section class="projects" aria-labelledby="projects-heading">
+            <div class="section-head">
+              <h3 class="title-lg" id="projects-heading">Projects</h3>
+              <a href="#tasks" class="link-arrow">All tasks <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+            <div class="projects__row" data-projects>
+              <!-- Rendered by script.js -->
+            </div>
+          </section>
+
+          <div class="dash-split">
+            <!-- Today's tasks + quick add -->
+            <section class="dash-split__main" aria-labelledby="today-heading">
+              <div class="section-head">
+                <div class="section-head__title">
+                  <h3 class="title-lg" id="today-heading">Today's tasks</h3>
+                  <span class="count-badge" data-count="today-all">0</span>
+                </div>
+                <a href="#today" class="link-arrow">View all <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+
+              <form class="quick-add" data-quick-add novalidate>
+                <label for="quick-add-input" class="sr-only">Quick add a task due today</label>
+                <span class="quick-add__icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+                <input id="quick-add-input" class="quick-add__input" type="text" maxlength="100" placeholder="Add a task for today and press Enter" autocomplete="off" aria-describedby="quick-add-hint">
+                <button type="submit" class="btn btn--primary btn--sm">Add</button>
+                <p id="quick-add-hint" class="sr-only">Creates a task due today using your default priority. Use New Task for more options.</p>
+              </form>
+
+              <div class="task-list" data-dashboard-today>
+                <!-- Rendered by script.js -->
+              </div>
+            </section>
+
+            <!-- Upcoming -->
+            <section class="dash-split__side" aria-labelledby="upcoming-heading">
+              <div class="section-head">
+                <h3 class="title-lg" id="upcoming-heading">Coming up</h3>
+                <a href="#upcoming" class="link-muted">Full schedule</a>
+              </div>
+              <div class="card upcoming-list" data-dashboard-upcoming>
+                <!-- Rendered by script.js -->
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- =============================================================
+             VIEW: TASK LISTS (My Tasks / Today / Upcoming / Completed)
+             One reusable view – its title, scope and controls change per route.
+             ============================================================= -->
+        <section class="view" data-view="list" aria-labelledby="list-heading" hidden>
+          <div class="page-head">
+            <div class="page-head__text">
+              <h2 class="headline" id="list-heading" data-list-title>All Tasks</h2>
+              <p class="muted" data-list-subtitle>Organize, filter, and prioritize work across every project.</p>
+            </div>
+            <button type="button" class="btn btn--danger-soft" data-action="clear-completed" data-only-scope="completed" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear completed
+            </button>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter and sort tasks">
+            <div class="search search--page">
+              <svg class="icon search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" class="input search__input" data-search-input placeholder="Search title or description" aria-label="Search tasks by title or description" autocomplete="off">
+            </div>
+            <label class="filter">
+              <svg class="icon filter__icon" aria-hidden="true"><use href="#i-tag"/></svg>
+              <span class="sr-only">Category</span>
+              <select class="filter__select" data-filter="category" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <!-- Category options are added by script.js -->
+              </select>
+            </label>
+            <label class="filter">
+              <svg class="icon filter__icon" aria-hidden="true"><use href="#i-flag"/></svg>
+              <span class="sr-only">Priority</span>
+              <select class="filter__select" data-filter="priority" aria-label="Filter by priority">
+                <option value="all">All priorities</option>
+                <option value="High">High priority</option>
+                <option value="Medium">Medium priority</option>
+                <option value="Low">Low priority</option>
+              </select>
+            </label>
+            <label class="filter">
+              <svg class="icon filter__icon" aria-hidden="true"><use href="#i-sort"/></svg>
+              <span class="sr-only">Sort</span>
+              <select class="filter__select" data-filter="sort" aria-label="Sort tasks">
+                <option value="due">Sort by due date</option>
+                <option value="priority">Sort by priority</option>
+                <option value="newest">Recently added</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm filter-bar__reset" data-action="reset-filters" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-filter-x"/></svg>Reset filters
+            </button>
+          </div>
+
+          <div class="status-bar">
+            <div class="tabs" role="group" aria-label="Filter by status" data-status-tabs>
+              <button type="button" class="tab" data-status="all" aria-pressed="true">All <span class="tab__count" data-status-count="all">0</span></button>
+              <button type="button" class="tab" data-status="active" aria-pressed="false">Active <span class="tab__count" data-status-count="active">0</span></button>
+              <button type="button" class="tab" data-status="completed" aria-pressed="false">Completed <span class="tab__count" data-status-count="completed">0</span></button>
+              <button type="button" class="tab" data-status="overdue" aria-pressed="false">Overdue <span class="tab__count tab__count--danger" data-status-count="overdue">0</span></button>
+            </div>
+            <span class="muted small" data-showing-label aria-live="polite">Showing 0 tasks</span>
+          </div>
+
+          <div class="task-list" data-task-list>
+            <!-- Rendered by script.js -->
+          </div>
+        </section>
+
+        <!-- =============================================================
+             VIEW: SETTINGS
+             ============================================================= -->
+        <section class="view view--narrow" data-view="settings" aria-labelledby="settings-heading" hidden>
+          <div class="page-head">
+            <div class="page-head__text">
+              <h2 class="headline" id="settings-heading">Workspace settings</h2>
+              <p class="muted">Manage your profile, task defaults, and stored data. Everything is saved in this browser only.</p>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <form class="card settings-card" data-profile-form novalidate aria-labelledby="profile-heading">
+            <header class="settings-card__head settings-card__head--profile">
+              <div class="profile">
+                <span class="avatar avatar--xl" data-user-initials>AM</span>
+                <div>
+                  <h3 class="title-lg" id="profile-heading" data-user-name>Alex Morgan</h3>
+                  <p class="muted small" data-user-email>alex@example.com</p>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm">Save profile</button>
+            </header>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="setting-name">Display name</label>
+                <input id="setting-name" name="name" class="input" type="text" maxlength="40" autocomplete="name" aria-describedby="setting-name-error">
+                <p class="field__error" id="setting-name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="setting-email">Email (display only)</label>
+                <input id="setting-email" name="email" class="input" type="email" maxlength="80" autocomplete="email" aria-describedby="setting-email-hint setting-email-error">
+                <p class="field__hint" id="setting-email-hint">Shown in the sidebar. TaskFlow has no account system and never sends email.</p>
+                <p class="field__error" id="setting-email-error" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Preferences -->
+          <section class="card settings-card" aria-labelledby="prefs-heading">
+            <header class="settings-card__head">
+              <div>
+                <h3 class="title-lg" id="prefs-heading">Productivity preferences</h3>
+                <p class="muted small">These options are saved automatically when you change them.</p>
+              </div>
+            </header>
+            <div class="setting-rows">
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title" id="pref-reminders-label">In-app reminders</p>
+                  <p class="muted small" id="pref-reminders-desc">Show a reminder when the app opens and a badge on the bell when tasks are due today or overdue. Reminders appear only inside this page.</p>
+                </div>
+                <input type="checkbox" class="switch" role="switch" data-setting="reminders" aria-labelledby="pref-reminders-label" aria-describedby="pref-reminders-desc">
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title" id="pref-priority-label">Default priority for new tasks</p>
+                  <p class="muted small">Pre-selected in the New Task form and used by Quick Add.</p>
+                </div>
+                <select class="input select select--compact" data-setting="defaultPriority" aria-labelledby="pref-priority-label">
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title" id="pref-sidebar-label">Compact sidebar</p>
+                  <p class="muted small" id="pref-sidebar-desc">Show only icons in the sidebar on large screens. You can also use the panel button at the top of the sidebar.</p>
+                </div>
+                <input type="checkbox" class="switch" role="switch" data-setting="sidebarCollapsed" aria-labelledby="pref-sidebar-label" aria-describedby="pref-sidebar-desc">
+              </div>
+            </div>
+          </section>
+
+          <!-- Data / danger zone -->
+          <section class="card settings-card settings-card--danger" aria-labelledby="danger-heading">
+            <header class="settings-card__head">
+              <div>
+                <h3 class="title-lg text-danger" id="danger-heading">Data and storage</h3>
+                <p class="muted small settings-card__storage"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"/></svg> <span data-storage-summary>0 tasks stored in this browser.</span></p>
+              </div>
+            </header>
+            <div class="setting-rows">
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title">Clear completed tasks</p>
+                  <p class="muted small">Permanently remove every task marked as completed.</p>
+                </div>
+                <button type="button" class="btn btn--danger-soft btn--sm" data-action="clear-completed">Clear completed</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-row__title">Clear all tasks</p>
+                  <p class="muted small">Permanently delete all tasks. Your profile and preferences are kept.</p>
+                </div>
+                <button type="button" class="btn btn--danger btn--sm" data-action="clear-all">Clear all tasks</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================================================================
+         MOBILE BOTTOM NAVIGATION (< 768px)
+         =================================================================== -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <a href="#dashboard" class="bottom-nav__link" data-nav="dashboard">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Home</span>
+      </a>
+      <a href="#tasks" class="bottom-nav__link" data-nav="tasks">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Tasks</span>
+      </a>
+      <a href="#today" class="bottom-nav__link" data-nav="today">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-today"/></svg><span>Today</span>
+      </a>
+      <a href="#settings" class="bottom-nav__link" data-nav="settings">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       MOBILE NAVIGATION DRAWER
+       ===================================================================== -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__inner">
+      <header class="drawer__head">
+        <a href="#dashboard" class="brand" data-drawer-link>
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand__name" id="drawer-title">TaskFlow</span>
+        </a>
+        <button type="button" class="icon-btn icon-btn--ghost" data-action="close-drawer" aria-label="Close navigation menu">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <nav class="nav" aria-label="Drawer navigation">
+        <a href="#dashboard" class="nav__link" data-nav="dashboard" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span class="nav__text">Dashboard</span></span>
+        </a>
+        <a href="#tasks" class="nav__link" data-nav="tasks" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="nav__text">My Tasks</span></span>
+          <span class="count-badge" data-count="active">0</span>
+        </a>
+        <a href="#today" class="nav__link" data-nav="today" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg><span class="nav__text">Today</span></span>
+          <span class="count-badge" data-count="today">0</span>
+        </a>
+        <a href="#upcoming" class="nav__link" data-nav="upcoming" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-upcoming"/></svg><span class="nav__text">Upcoming</span></span>
+          <span class="count-badge" data-count="upcoming">0</span>
+        </a>
+        <a href="#completed" class="nav__link" data-nav="completed" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-task-done"/></svg><span class="nav__text">Completed</span></span>
+          <span class="count-badge" data-count="completed">0</span>
+        </a>
+        <p class="nav__heading"><span class="nav__text">Categories</span></p>
+        <div class="category-nav" data-category-nav></div>
+        <a href="#settings" class="nav__link" data-nav="settings" data-drawer-link>
+          <span class="nav__label"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="nav__text">Settings</span></span>
+        </a>
+      </nav>
+      <a href="#settings" class="user-card drawer__user" data-drawer-link aria-label="Open profile settings">
+        <span class="avatar" data-user-initials>AM</span>
+        <span class="user-card__text">
+          <span class="user-card__name" data-user-name>Alex Morgan</span>
+          <span class="user-card__email" data-user-email>alex@example.com</span>
+        </span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       ADD / EDIT TASK MODAL
+       Indigo header + white sheet (from the mobile reference). On phones it
+       opens as a bottom sheet.
+       ===================================================================== -->
+  <dialog class="modal modal--task" id="task-modal" aria-labelledby="task-modal-title" aria-describedby="task-modal-desc">
+    <form class="modal__form" data-task-form novalidate>
+      <header class="modal__head">
+        <div>
+          <div class="modal__title-row">
+            <h2 class="modal__title" id="task-modal-title">Create New Task</h2>
+            <span class="modal__badge" data-modal-badge hidden>Editing</span>
+          </div>
+          <p class="modal__subtitle" id="task-modal-desc" data-modal-subtitle>Add details, priority, and due date to schedule this task.</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--on-primary" data-action="close-modal" aria-label="Close dialog">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="field">
+          <label class="field__label" for="task-title">Task title <span class="req" aria-hidden="true">*</span></label>
+          <input id="task-title" name="title" class="input input--lg" type="text" maxlength="100" required placeholder="e.g., Finalize Q4 design system audit" autocomplete="off" aria-describedby="task-title-error">
+          <p class="field__error" id="task-title-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="task-description">Description <span class="field__optional">(optional)</span></label>
+          <textarea id="task-description" name="description" class="input textarea" rows="3" maxlength="500" placeholder="Add context, links, or acceptance criteria" aria-describedby="task-description-count task-description-error"></textarea>
+          <div class="field__foot">
+            <p class="field__error" id="task-description-error" aria-live="polite"></p>
+            <span class="field__count" id="task-description-count" data-desc-count>0 / 500</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field__label" for="task-start">Start date <span class="field__optional">(optional)</span></label>
+            <input id="task-start" name="start" class="input" type="date" aria-describedby="task-start-error">
+            <p class="field__error" id="task-start-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="task-due">Due date <span class="req" aria-hidden="true">*</span></label>
+            <input id="task-due" name="due" class="input" type="date" required aria-describedby="task-due-error">
+            <p class="field__error" id="task-due-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="field__label">Priority</legend>
+          <div class="segmented">
+            <label class="segmented__opt segmented__opt--low">
+              <input type="radio" name="priority" value="Low">
+              <span><span class="dot dot--low" aria-hidden="true"></span>Low</span>
+            </label>
+            <label class="segmented__opt segmented__opt--medium">
+              <input type="radio" name="priority" value="Medium">
+              <span><span class="dot dot--medium" aria-hidden="true"></span>Medium</span>
+            </label>
+            <label class="segmented__opt segmented__opt--high">
+              <input type="radio" name="priority" value="High">
+              <span><span class="dot dot--high" aria-hidden="true"></span>High</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" id="task-category" aria-describedby="task-category-error">
+          <legend class="field__label">Category</legend>
+          <div class="chips" data-category-chips>
+            <!-- Category radio chips are added by script.js -->
+          </div>
+          <p class="field__error" id="task-category-error" aria-live="polite"></p>
+        </fieldset>
+      </div>
+
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--secondary" data-action="close-modal">Cancel</button>
+        <button type="submit" class="btn btn--primary" data-modal-submit>Save Task</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- =====================================================================
+       CONFIRMATION DIALOG (delete / clear)
+       ===================================================================== -->
+  <dialog class="modal modal--confirm" id="confirm-modal" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal__form">
+      <div class="confirm">
+        <span class="confirm__icon tone-danger" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-trash"/></svg></span>
+        <div>
+          <h2 class="title-lg" id="confirm-title">Delete task?</h2>
+          <p class="muted small" id="confirm-message">This action cannot be undone.</p>
+        </div>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--secondary" data-confirm="cancel">Cancel</button>
+        <button type="button" class="btn btn--danger" data-confirm="ok">Delete</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div class="toasts" data-toasts aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js?v=2.0.3" defer></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+- main [ref=e2]:
+  - region "Access your account" [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: securelogin
+        - heading "Access your account" [level=1] [ref=e15]
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - textbox "Email" [ref=e18]:
+            - /placeholder: " "
+          - generic: Email
+          - paragraph [ref=e19]
+        - generic [ref=e20]:
+          - textbox "Password" [ref=e21]:
+            - /placeholder: " "
+          - generic: Password
+          - paragraph [ref=e22]
+        - generic [ref=e23]:
+          - generic [ref=e24] [cursor=pointer]:
+            - checkbox "Keep me signed in" [ref=e25]
+            - generic [ref=e26]: Keep me signed in
+          - link "Forgot password?" [ref=e27] [cursor=pointer]:
+            - /url: "#login-status"
+        - button "Log in" [ref=e28] [cursor=pointer]
+        - paragraph [ref=e33]:
+          - link "Create an account" [ref=e34] [cursor=pointer]:
+            - /url: register.html
+  - iframe [ref=e36]:
+    - main [ref=f1e2]:
+      - region "Access your account" [ref=f1e5]:
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]:
+            - generic [ref=f1e8]: securelogin
+            - heading "Access your account" [level=1] [ref=f1e15]
+          - generic [ref=f1e16]:
+            - generic [ref=f1e17]:
+              - textbox "Email" [ref=f1e18]:
+                - /placeholder: " "
+              - generic: Email
+              - paragraph [ref=f1e19]
+            - generic [ref=f1e20]:
+              - textbox "Password" [ref=f1e21]:
+                - /placeholder: " "
+              - generic: Password
+              - paragraph [ref=f1e22]
+            - generic [ref=f1e23]:
+              - generic [ref=f1e24] [cursor=pointer]:
+                - checkbox "Keep me signed in" [ref=f1e25]
+                - generic [ref=f1e26]: Keep me signed in
+              - link "Forgot password?" [ref=f1e27] [cursor=pointer]:
+                - /url: "#login-status"
+            - button "Log in" [ref=f1e28] [cursor=pointer]
+            - paragraph [ref=f1e33]:
+              - link "Create an account" [ref=f1e34] [cursor=pointer]:
+                - /url: register.html
