@@ -1,5 +1,5 @@
 (() => {
-  const { setFieldError, showStatus, setBusy, bindLiveValidation, isPreview } = FormUI;
+  const { setFieldError, showStatus, setBusy, bindLiveValidation } = FormUI;
   const { validate } = Auth;
 
   const form = document.getElementById("login-form");
@@ -9,8 +9,6 @@
   const status = document.getElementById("login-status");
   const submit = form.querySelector(".btn");
   const forgot = document.getElementById("forgot-link");
-
-  if (isPreview) return; // the phone preview is a picture of the page, not a second form
 
   // already signed in: go straight to the dashboard
   if (Auth.current()) {

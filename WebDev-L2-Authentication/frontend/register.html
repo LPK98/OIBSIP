@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account · Secure Login</title>
   <meta name="description" content="Create an account.">
-  <script>
-    if (new URLSearchParams(location.search).has("preview")) document.documentElement.classList.add("preview");
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,10 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-register">
-  <main class="stage">
-    <svg class="trail" viewBox="0 0 250 120" aria-hidden="true">
-      <path d="M6 112C40 52 120 14 244 10" fill="none" stroke="#55C96B" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 15"/>
-    </svg>
+  <main>
 
     <div class="panel">
       <div class="art">
@@ -93,9 +87,6 @@
       </section>
     </div>
 
-    <div class="phone" inert aria-hidden="true">
-      <iframe data-src="register.html?preview" title="Mobile preview of the registration page" tabindex="-1" loading="lazy"></iframe>
-    </div>
   </main>
 
   <noscript>
@@ -104,6 +95,5 @@
 
   <script src="js/auth.js"></script>
   <script src="js/register.js"></script>
-  <script src="js/preview.js"></script>
 </body>
 </html>

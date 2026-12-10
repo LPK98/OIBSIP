@@ -1,9 +1,9 @@
 # Secure Login – Login Authentication System
 
 A responsive login, registration and protected dashboard built with **HTML5, CSS3 and vanilla JavaScript**.
-The design follows a supplied reference: a white rounded panel on a charcoal background, a blue curved
-section with a flat illustration of a person at a desk, the form on the right, and a phone preview that
-overlaps the bottom-left corner on wide screens.
+On desktop each page fills the screen: a blue curved section with a flat illustration of a person at a
+desk on the left, and the form on the right. On mobile the illustration sits on top and the form below,
+inside a rounded container.
 
 > OASIS INFOBYTE – Web Development & Designing Internship · **Level 2 · Task 4: Login Authentication System**
 
@@ -58,10 +58,8 @@ while you type the fix. Log-in errors and notices appear in a message area above
 - Underlined inputs with an icon and a floating label, a blue pill button with the green arrow badge,
   hover and focus states on every control
 - The illustration (`frontend/assets/illustration.svg`) is drawn as an SVG, so it stays sharp at any size
-- The phone preview is the real page in an iframe, rendered at 390px and scaled down. It is hidden from
-  screen readers and can't be focused or clicked
-- Responsive: the phone preview shows above 1040px, the two-column panel above 760px, and the stacked
-  mobile layout (illustration on top, form below) at 760px and under
+- Responsive: a full-screen two-column layout above 760px, and the stacked mobile layout (illustration on
+  top, form below) at 760px and under
 - Keyboard focus is always visible, and `prefers-reduced-motion` turns off animation
 
 ---
@@ -82,8 +80,7 @@ WebDev-L2-Authentication/
     │   ├── auth.js        account store, hashing, sessions, validation, form helpers
     │   ├── login.js       log-in page
     │   ├── register.js    registration page
-    │   ├── dashboard.js   dashboard and log-out
-    │   └── preview.js     scales the phone preview
+    │   └── dashboard.js   dashboard and log-out
     └── assets/
         ├── illustration.svg
         └── mark.svg       logo mark / favicon

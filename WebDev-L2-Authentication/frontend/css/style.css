@@ -1,8 +1,9 @@
 /* ==========================================================================
    Login Authentication System – shared styles
-   Layout follows the reference: charcoal stage, white rounded panel with a
-   blue curved section on the left, form on the right, and a phone preview
-   overlapping the bottom-left corner on wide screens.
+   Desktop: a full-screen white panel with a blue curved section and the
+   illustration on the left, and the form on the right.
+   Mobile: the blue illustrated section on top and the form below, inside a
+   rounded container on the charcoal background.
    ========================================================================== */
 
 :root {
@@ -22,7 +23,6 @@
   --info-bg: #e9f3fc;
 
   --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius-panel: 36px;
   --field-gap: 4px;
 }
 
@@ -35,14 +35,11 @@
 html,
 body {
   margin: 0;
+  background: var(--charcoal);
 }
 
 body {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 64px 32px 48px;
-  background: var(--charcoal);
   color: var(--text);
   font-family: var(--font);
   font-size: 15px;
@@ -71,45 +68,17 @@ input:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Stage: the composition on the charcoal background
-   -------------------------------------------------------------------------- */
-
-.stage {
-  position: relative;
-  width: min(1180px, 100%);
-  padding: 0 0 52px 11%;
-}
-
-.stage--dashboard {
-  width: min(1060px, 100%);
-  padding: 0;
-}
-
-/* green dashed line at the top-left of the reference */
-.trail {
-  position: absolute;
-  top: -50px;
-  left: 4%;
-  width: 250px;
-  height: 120px;
-  pointer-events: none;
-}
-
-/* --------------------------------------------------------------------------
-   Panel: white rounded rectangle with the blue curve
+   Panel: fills the screen on desktop, carries the blue curve
    -------------------------------------------------------------------------- */
 
 .panel {
   position: relative;
   display: grid;
   grid-template-columns: 58% 42%;
-  min-height: 600px;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   background: var(--white);
-  border-radius: var(--radius-panel);
-  box-shadow:
-    0 34px 70px rgba(0, 0, 0, 0.38),
-    0 10px 22px rgba(0, 0, 0, 0.22);
 }
 
 /* the blue curved section: a flat ellipse anchored past the top-left corner */
@@ -130,10 +99,11 @@ input:focus-visible {
 
 .art img {
   position: absolute;
-  left: 17%;
-  top: 13%;
-  width: 81%;
+  left: 14%;
+  top: 50%;
+  width: min(80%, 105vh); /* keeps the drawing inside short, wide windows */
   height: auto;
+  transform: translateY(-50%);
   user-select: none;
 }
 
@@ -151,7 +121,7 @@ input:focus-visible {
 
 .auth-inner {
   width: 100%;
-  max-width: 330px;
+  max-width: clamp(330px, 24vw, 420px);
   margin: 0 auto;
 }
 
@@ -449,55 +419,6 @@ input:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Phone preview overlapping the bottom-left corner
-   The screen is an iframe of the same page at 390px wide, so it shows the
-   real mobile layout, scaled down by js/preview.js.
-   -------------------------------------------------------------------------- */
-
-.phone {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 21%;
-  aspect-ratio: 390 / 845;
-  overflow: hidden;
-  background: var(--white);
-  border: 6px solid #1c1c1c;
-  border-radius: 34px;
-  box-shadow:
-    0 0 0 1.5px #4d4d4d,
-    0 26px 50px rgba(0, 0, 0, 0.45);
-}
-
-.phone iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 390px;
-  height: 845px;
-  border: 0;
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-
-/* the page as it renders inside the phone preview */
-html.preview body {
-  padding: 0;
-  overflow: hidden;
-}
-
-html.preview .panel {
-  border-radius: 0;
-  box-shadow: none;
-}
-
-html.preview * {
-  transition: none !important;
-  animation: none !important;
-}
-
-/* --------------------------------------------------------------------------
    Dashboard
    -------------------------------------------------------------------------- */
 
@@ -603,22 +524,6 @@ html.auth-pending body {
    Responsive
    -------------------------------------------------------------------------- */
 
-/* below this width the phone preview has no room to overlap */
-@media (max-width: 1040px) {
-  .stage {
-    padding: 0;
-  }
-
-  .phone,
-  .trail {
-    display: none;
-  }
-
-  .art img {
-    left: 12%;
-  }
-}
-
 @media (max-width: 900px) and (min-width: 761px) {
   .panel {
     grid-template-columns: 50% 50%;
@@ -642,7 +547,6 @@ html.auth-pending body {
    inside a rounded container as in the reference phone */
 @media (max-width: 760px) {
   body {
-    place-items: stretch;
     padding: 10px;
   }
 

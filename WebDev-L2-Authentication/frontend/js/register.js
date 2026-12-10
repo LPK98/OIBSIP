@@ -1,5 +1,5 @@
 (() => {
-  const { setFieldError, showStatus, setBusy, bindLiveValidation, isPreview } = FormUI;
+  const { setFieldError, showStatus, setBusy, bindLiveValidation } = FormUI;
   const { validate, AuthError } = Auth;
 
   const form = document.getElementById("register-form");
@@ -9,8 +9,6 @@
   const confirm = document.getElementById("reg-confirm");
   const status = document.getElementById("register-status");
   const submit = form.querySelector(".btn");
-
-  if (isPreview) return;
 
   if (Auth.current()) {
     location.replace("dashboard.html");

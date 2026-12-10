@@ -285,7 +285,5 @@ const FormUI = (() => {
     });
   }
 
-  const isPreview = document.documentElement.classList.contains("preview");
-
-  return { setFieldError, showStatus, setBusy, bindLiveValidation, isPreview };
+  return { setFieldError, showStatus, setBusy, bindLiveValidation };
 })();

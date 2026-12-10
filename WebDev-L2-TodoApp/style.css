@@ -276,16 +276,35 @@ kbd {
   min-width: 0;
 }
 .brand__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  background: var(--primary);
-  box-shadow: 0 6px 14px -6px rgba(98, 92, 246, 0.7);
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(66, 60, 180, 0.26));
 }
-.brand__mark--sm { width: 30px; height: 30px; border-radius: 9px; }
+.brand__mark--sm { width: 34px; height: 34px; }
+.logo__stop-a { stop-color: var(--primary); }
+.logo__stop-b { stop-color: var(--primary-deep); }
+.logo__tile { fill: url(#logo-grad); }
+.logo__line { fill: none; stroke: #FFFFFF; stroke-opacity: 0.45; stroke-width: 2.4; stroke-linecap: round; }
+.logo__tail,
+.logo__check {
+  fill: none;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+.logo__tail { stroke: var(--secondary); }
+.logo__check { stroke: #FFFFFF; }
+/* Hovering the logo redraws the check */
+.brand:hover .logo__tail,
+.brand:hover .logo__check { animation: logo-draw 640ms var(--ease-state); }
+@keyframes logo-draw {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
 .brand__name {
   font-size: 18px;
   font-weight: 800;

@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23625CF6'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2.0.3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='2'%20y1='6'%20x2='32'%20y2='36'%20gradientUnits='userSpaceOnUse'%3E%3Cstop%20offset='0'%20stop-color='%23625CF6'/%3E%3Cstop%20offset='1'%20stop-color='%234F48E2'/%3E%3C/linearGradient%3E%3CclipPath%20id='c'%3E%3Crect%20x='2'%20y='6'%20width='30'%20height='30'%20rx='9'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20x='2'%20y='6'%20width='30'%20height='30'%20rx='9'%20fill='url%28%23g%29'/%3E%3Cg%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='4.4'%3E%3Cpath%20d='M10.5%2022.5l5.5%205.5C21%2023%2026%2015%2035.5%207.5'%20stroke='%23817CFB'/%3E%3Cpath%20d='M10.5%2022.5l5.5%205.5C21%2023%2026%2015%2035.5%207.5'%20stroke='%23fff'%20clip-path='url%28%23c%29'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=2.1.1">
 </head>
 <body>
 
@@ -23,6 +23,20 @@
        Inline so the app has no icon CDN dependency and never shows missing icons.
        =================================================================== -->
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <!-- TaskFlow mark: a check whose sweep breaks out of the tile, work flowing to done -->
+    <defs>
+      <linearGradient id="logo-grad" x1="2" y1="6" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+        <stop class="logo__stop-a" offset="0"/>
+        <stop class="logo__stop-b" offset="1"/>
+      </linearGradient>
+      <clipPath id="logo-clip"><rect x="2" y="6" width="30" height="30" rx="9"/></clipPath>
+    </defs>
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <rect class="logo__tile" x="2" y="6" width="30" height="30" rx="9"/>
+      <path class="logo__line" d="M8.5 13.5h6M8.5 18.5h3"/>
+      <path class="logo__tail" pathLength="40" d="M10.5 22.5l5.5 5.5C21 23 26 15 35.5 7.5"/>
+      <path class="logo__check" pathLength="40" clip-path="url(#logo-clip)" d="M10.5 22.5l5.5 5.5C21 23 26 15 35.5 7.5"/>
+    </symbol>
     <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-today" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
@@ -73,9 +87,7 @@
       <div class="sidebar__top">
         <div class="sidebar__brand-row">
           <a href="#dashboard" class="brand" aria-label="TaskFlow – go to dashboard">
-            <span class="brand__mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+            <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
             <span class="brand__name">TaskFlow</span>
           </a>
           <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm sidebar__toggle" data-action="toggle-sidebar" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
@@ -137,9 +149,7 @@
             <svg class="icon icon--lg" aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
           <a href="#dashboard" class="brand brand--compact only-mobile" aria-label="TaskFlow – go to dashboard">
-            <span class="brand__mark brand__mark--sm" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
+            <svg class="brand__mark brand__mark--sm" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
             <span class="brand__name">TaskFlow</span>
           </a>
           <nav class="crumb" aria-label="Breadcrumb">
@@ -516,9 +526,7 @@
     <div class="drawer__inner">
       <header class="drawer__head">
         <a href="#dashboard" class="brand" data-drawer-link>
-          <span class="brand__mark brand__mark--sm" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <svg class="brand__mark brand__mark--sm" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
           <span class="brand__name" id="drawer-title">TaskFlow</span>
         </a>
         <button type="button" class="icon-btn icon-btn--ghost" data-action="close-drawer" aria-label="Close navigation menu">
